@@ -1,0 +1,70 @@
+{
+  "metrics": {
+    "accuracy": 0.9485,
+    "precision": 0.95,
+    "recall": 0.9661,
+    "f1_score": 0.958,
+    "roc_auc": 0.9946,
+    "cv_accuracy_mean": 0.9717
+  },
+  "confusion_matrix": [
+    [
+      35,
+      3
+    ],
+    [
+      2,
+      57
+    ]
+  ],
+  "feature_importances": {
+    "previous_events_90d": 0.18705038608291807,
+    "humidity": 0.16784353920680878,
+    "previous_events_7d": 0.10821406874254064,
+    "latitude": 0.07558070046538924,
+    "previous_events_30d": 0.06788425695510622,
+    "elevation": 0.06401570449900194,
+    "wind_speed": 0.06264819810787405,
+    "rainfall": 0.060882250783420105,
+    "cloud_cover": 0.05535294320049914,
+    "temperature": 0.043240485369011095,
+    "month": 0.03469113918840644,
+    "pressure": 0.024329517522964795,
+    "ndvi": 0.022051421958739038,
+    "longitude": 0.021841453682734588,
+    "season_encoded": 0.0043739342345858676
+  },
+  "hyperparameters": {
+    "class_weight": null,
+    "max_depth": 14,
+    "min_samples_split": 2,
+    "n_estimators": 50
+  },
+  "dataset_size": 485,
+  "training_date": "2026-07-09 06:54:52 UTC",
+  "feature_list": [
+    "latitude",
+    "longitude",
+    "temperature",
+    "humidity",
+    "pressure",
+    "wind_speed",
+    "rainfall",
+    "cloud_cover",
+    "elevation",
+    "ndvi",
+    "previous_events_7d",
+    "previous_events_30d",
+    "previous_events_90d",
+    "month",
+    "season_encoded"
+  ],
+  "preprocessing_report": {
+    "initial_row_count": 485,
+    "deduplicated_row_count": 485,
+    "validation_cleaned_row_count": 485,
+    "removed_count": 0,
+    "positive_target_count": 297,
+    "negative_target_count": 188
+  }
+}

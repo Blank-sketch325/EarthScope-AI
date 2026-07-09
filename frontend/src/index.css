@@ -1,0 +1,198 @@
+/* NASA Disaster Intelligence Platform Design System */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-deep-space: #060913;
+  --bg-nebula-card: rgba(15, 23, 42, 0.75);
+  --bg-nebula-card-hover: rgba(30, 41, 59, 0.85);
+  --border-glow: rgba(59, 130, 246, 0.2);
+  --border-glow-hover: rgba(59, 130, 246, 0.45);
+  
+  --color-cyan: #00f2fe;
+  --color-blue: #3b82f6;
+  --color-amber: #f59e0b;
+  --color-red: #ef4444;
+  --color-green: #10b981;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep-space);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.mono-telemetry {
+  font-family: var(--font-mono);
+}
+
+.nasa-card {
+  background: var(--bg-nebula-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  padding: 20px;
+  transition: var(--transition-normal);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.nasa-card:hover {
+  border-color: var(--border-glow-hover);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.nasa-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+  animation: scan-horizontal 4s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes scan-horizontal {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.glow-cyan { text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); color: var(--color-cyan); }
+.glow-red { text-shadow: 0 0 10px rgba(239, 68, 68, 0.5); color: var(--color-red); }
+.glow-amber { text-shadow: 0 0 10px rgba(245, 158, 11, 0.5); color: var(--color-amber); }
+.glow-green { text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); color: var(--color-green); }
+
+.border-cyan { border-color: rgba(0, 242, 254, 0.3) !important; }
+.border-red { border-color: rgba(239, 68, 68, 0.3) !important; }
+.border-amber { border-color: rgba(245, 158, 11, 0.3) !important; }
+.border-green { border-color: rgba(16, 185, 129, 0.3) !important; }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep-space);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue);
+}
+
+.content-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  height: calc(100vh - 64px);
+  margin-top: 64px;
+  margin-left: 260px;
+}
+
+.nasa-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.nasa-table th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nasa-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
+}
+
+.nasa-table tbody tr {
+  transition: var(--transition-fast);
+}
+
+.nasa-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.leaflet-container {
+  background: #0b0f19 !important;
+  font-family: var(--font-sans);
+}
+
+/* Mapbox is natively dark, filter override is disabled */
+.leaflet-tile {
+  /* filter: none */
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-nebula-card) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-nebula-card) !important;
+  border: 1px solid var(--border-glow) !important;
+}
+
+.nasa-btn {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid var(--color-blue);
+  color: var(--color-text-primary);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+}
+
+.nasa-btn:hover {
+  background: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+  color: var(--color-cyan);
+}
