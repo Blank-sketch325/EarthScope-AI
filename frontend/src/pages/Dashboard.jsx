@@ -3,7 +3,7 @@ import StatCard from '../components/StatCard';
 import EventTable from '../components/EventTable';
 import useApi from '../hooks/useApi';
 import { getEvents } from '../api/api';
-import { ShieldAlert, Flame, CloudLightning, Activity, Droplets } from 'lucide-react';
+import { ShieldAlert, Flame, CloudLightning, Mountain, Droplets } from 'lucide-react';
 
 function Dashboard() {
   const { data: events, loading, error } = useApi(getEvents);
@@ -18,8 +18,8 @@ function Dashboard() {
     <div style={styles.container}>
       <div style={styles.titleArea}>
         <h2 style={styles.pageTitle}>CRITICAL OPERATIONAL DASHBOARD</h2>
-        <p className="mono-telemetry glow-cyan" style={styles.telemetryStatus}>
-          // STATUS: DEEP SPACE TELEMETRY LINK ONLINE // INGEST RATE: 1.2 GB/S
+        <p className="mono-telemetry glow-aurora" style={styles.telemetryStatus}>
+          // STATUS: ATMOSPHERIC DATA LINK ONLINE // INGEST RATE: 1.2 GB/S
         </p>
       </div>
 
@@ -34,8 +34,8 @@ function Dashboard() {
           title="Total Active Events"
           value={totalCount}
           icon={ShieldAlert}
-          colorClass="glow-cyan"
-          borderClass="border-cyan"
+          colorClass="glow-aurora"
+          borderClass="border-aurora"
           description="Global satellite scan alerts"
           loading={loading}
         />
@@ -52,15 +52,15 @@ function Dashboard() {
           title="Tropical Storms"
           value={stormCount}
           icon={CloudLightning}
-          colorClass="glow-cyan"
-          borderClass="border-cyan"
+          colorClass="glow-storm"
+          borderClass="border-storm"
           description="Barometric pressure alerts"
           loading={loading}
         />
         <StatCard
           title="Volcanic Activity"
           value={volcanoCount}
-          icon={Activity}
+          icon={Mountain}
           colorClass="glow-amber"
           borderClass="border-amber"
           description="Seismological ground telemetry"
@@ -84,10 +84,10 @@ function Dashboard() {
 
 const styles = {
   container: { display: 'flex', flexDirection: 'column', gap: '24px' },
-  titleArea: { borderBottom: '1px solid rgba(59, 130, 246, 0.15)', paddingBottom: '16px', marginBottom: '8px' },
+  titleArea: { borderBottom: '1px solid rgba(45, 212, 191, 0.12)', paddingBottom: '16px', marginBottom: '8px' },
   pageTitle: { fontSize: '1.4rem', color: 'var(--color-text-primary)', fontWeight: '700', letterSpacing: '0.05em' },
   telemetryStatus: { fontSize: '0.7rem', marginTop: '6px', letterSpacing: '0.05em' },
-  errorArea: { padding: '16px', borderRadius: '6px', backgroundColor: 'rgba(239, 68, 68, 0.05)' },
+  errorArea: { padding: '16px', borderRadius: '6px', backgroundColor: 'rgba(239, 107, 77, 0.05)' },
   statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' },
 };
 

@@ -1,27 +1,29 @@
-/* NASA Disaster Intelligence Platform Design System */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap');
+/* EarthScope AI — Atmosphere & Earth-Science Design System */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-deep-space: #060913;
-  --bg-nebula-card: rgba(15, 23, 42, 0.75);
-  --bg-nebula-card-hover: rgba(30, 41, 59, 0.85);
-  --border-glow: rgba(59, 130, 246, 0.2);
-  --border-glow-hover: rgba(59, 130, 246, 0.45);
-  
-  --color-cyan: #00f2fe;
-  --color-blue: #3b82f6;
-  --color-amber: #f59e0b;
-  --color-red: #ef4444;
-  --color-green: #10b981;
+  --bg-deep-space: #0b1120;
+  --bg-nebula-card: rgba(20, 30, 46, 0.65);
+  --bg-nebula-card-hover: rgba(28, 40, 58, 0.80);
+  --border-glow: rgba(45, 212, 191, 0.18);
+  --border-glow-hover: rgba(45, 212, 191, 0.4);
+
+  --color-aurora: #2dd4bf;
+  --color-cyan: #2dd4bf;                    /* direct hex definition */
+  --color-blue: #64748b;
+  --color-amber: #f0994d;
+  --color-red: #ef6b4d;
+  --color-green: #34d399;
+  --color-storm: #7dd3fc;
   --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  
-  --font-display: 'Orbitron', sans-serif;
+  --color-text-secondary: #cbd5e1;          /* brightened slate for contrast */
+
+  --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'Share Tech Mono', monospace;
   --font-sans: 'Inter', sans-serif;
-  
-  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-fast: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 * {
@@ -36,16 +38,17 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   min-height: 100vh;
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(45, 212, 191, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(125, 211, 252, 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, #0b1120 0%, #141b2e 45%, #1a2332 100%);
   background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
 .mono-telemetry {
@@ -53,50 +56,56 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nasa-card {
-  background: var(--bg-nebula-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(13, 20, 35, 0.92);
   border: 1px solid var(--border-glow);
   border-radius: 8px;
   padding: 20px;
   transition: var(--transition-normal);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .nasa-card:hover {
   border-color: var(--border-glow-hover);
-  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(45, 212, 191, 0.12);
 }
 
+/* Aurora glow — soft radial pulse at top-left corner */
 .nasa-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
-  animation: scan-horizontal 4s linear infinite;
-  opacity: 0.4;
+  top: -20%;
+  left: -20%;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-aurora) 0%, transparent 70%);
+  opacity: 0;
+  animation: aurora-pulse 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
 }
 
-@keyframes scan-horizontal {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+@keyframes aurora-pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.15; }
 }
 
-.glow-cyan { text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); color: var(--color-cyan); }
-.glow-red { text-shadow: 0 0 10px rgba(239, 68, 68, 0.5); color: var(--color-red); }
-.glow-amber { text-shadow: 0 0 10px rgba(245, 158, 11, 0.5); color: var(--color-amber); }
-.glow-green { text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); color: var(--color-green); }
+.glow-aurora { text-shadow: 0 0 10px rgba(45, 212, 191, 0.5); color: var(--color-aurora); }
+.glow-cyan  { text-shadow: 0 0 10px rgba(45, 212, 191, 0.5); color: var(--color-aurora); }
+.glow-red   { text-shadow: 0 0 10px rgba(239, 107, 77, 0.5); color: var(--color-red); }
+.glow-amber { text-shadow: 0 0 10px rgba(240, 153, 77, 0.5); color: var(--color-amber); }
+.glow-green { text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); color: var(--color-green); }
+.glow-storm { text-shadow: 0 0 10px rgba(125, 211, 252, 0.5); color: var(--color-storm); }
 
-.border-cyan { border-color: rgba(0, 242, 254, 0.3) !important; }
-.border-red { border-color: rgba(239, 68, 68, 0.3) !important; }
-.border-amber { border-color: rgba(245, 158, 11, 0.3) !important; }
-.border-green { border-color: rgba(16, 185, 129, 0.3) !important; }
+.border-aurora { border-color: rgba(45, 212, 191, 0.3) !important; }
+.border-cyan   { border-color: rgba(45, 212, 191, 0.3) !important; }
+.border-red    { border-color: rgba(239, 107, 77, 0.3) !important; }
+.border-amber  { border-color: rgba(240, 153, 77, 0.3) !important; }
+.border-green  { border-color: rgba(52, 211, 153, 0.3) !important; }
+.border-storm  { border-color: rgba(125, 211, 252, 0.3) !important; }
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -106,11 +115,11 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--bg-deep-space);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.3);
+  background: rgba(45, 212, 191, 0.25);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-blue);
+  background: var(--color-aurora);
 }
 
 .content-area {
@@ -132,8 +141,8 @@ h1, h2, h3, h4, h5, h6 {
 .nasa-table th {
   text-align: left;
   padding: 12px 16px;
-  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
-  color: var(--color-cyan);
+  border-bottom: 2px solid rgba(45, 212, 191, 0.25);
+  color: var(--color-aurora);
   font-family: var(--font-display);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -151,7 +160,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nasa-table tbody tr:hover {
-  background: rgba(59, 130, 246, 0.05);
+  background: rgba(45, 212, 191, 0.04);
 }
 
 .leaflet-container {
@@ -178,8 +187,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nasa-btn {
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid var(--color-blue);
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid var(--color-aurora);
   color: var(--color-text-primary);
   padding: 8px 16px;
   font-family: var(--font-display);
@@ -192,7 +201,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nasa-btn:hover {
-  background: rgba(59, 130, 246, 0.25);
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
-  color: var(--color-cyan);
+  background: rgba(45, 212, 191, 0.2);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
+  color: var(--color-aurora);
 }

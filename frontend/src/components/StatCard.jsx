@@ -1,6 +1,6 @@
 import React from 'react';
 
-function StatCard({ title, value, icon: Icon, colorClass = 'glow-cyan', borderClass = 'border-cyan', description, loading }) {
+function StatCard({ title, value, icon: Icon, colorClass = 'glow-aurora', borderClass = 'border-aurora', description, loading }) {
   return (
     <div className={`nasa-card ${borderClass}`} style={styles.card}>
       <div style={styles.header}>
@@ -10,7 +10,7 @@ function StatCard({ title, value, icon: Icon, colorClass = 'glow-cyan', borderCl
       
       <div style={styles.content}>
         {loading ? (
-          <span className="mono-telemetry glow-cyan animate-pulse" style={styles.loadingText}>
+          <span className="mono-telemetry glow-aurora animate-pulse" style={styles.loadingText}>
             SYNCING...
           </span>
         ) : (
@@ -46,7 +46,7 @@ const styles = {
   },
   title: {
     fontSize: '0.75rem',
-    color: 'var(--color-text-secondary)',
+    color: '#cbd5e1',
     letterSpacing: '0.1em',
     textTransform: 'uppercase',
   },
@@ -72,7 +72,7 @@ const styles = {
   },
   description: {
     fontSize: '0.65rem',
-    color: 'var(--color-text-secondary)',
+    color: '#cbd5e1',
     letterSpacing: '0.05em',
     textTransform: 'uppercase',
   },

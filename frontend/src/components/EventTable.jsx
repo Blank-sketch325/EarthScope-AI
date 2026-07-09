@@ -138,7 +138,7 @@ const styles = {
   },
   title: {
     fontSize: '0.95rem',
-    color: 'var(--color-text-primary)',
+    color: '#f8fafc',
   },
   status: {
     fontSize: '0.75rem',
@@ -155,11 +155,11 @@ const styles = {
   },
   eventTitle: {
     fontWeight: '500',
-    color: 'var(--color-text-primary)',
+    color: '#f8fafc',
     fontSize: '0.85rem',
   },
   eventDesc: {
-    color: 'var(--color-text-secondary)',
+    color: '#cbd5e1',
     fontSize: '0.75rem',
     marginTop: '3px',
   },

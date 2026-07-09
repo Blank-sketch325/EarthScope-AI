@@ -1,7 +1,25 @@
-import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Flame, CloudLightning, Activity, Droplets, ShieldAlert, ExternalLink } from 'lucide-react';
+
+const getCategoryIcon = (category) => {
+  switch (category?.toLowerCase()) {
+    case 'wildfire': return Flame;
+    case 'storm': return CloudLightning;
+    case 'volcano': return Activity;
+    case 'flood': return Droplets;
+    default: return ShieldAlert;
+  }
+};
+
+const getExternalImageryUrl = (event) => {
+  if (event.category?.toLowerCase() === 'wildfire') {
+    return `https://firms.modaps.eosdis.nasa.gov/map/#z:7;c:${event.location[0]},${event.location[1]};d:${event.date}`;
+  }
+  return `https://worldview.earthdata.nasa.gov/?v=${event.location[1]-3},${event.location[0]-3},${event.location[1]+3},${event.location[0]+3}&t=${event.date}`;
+};
 
 function ImageModal({ event, onClose }) {
+  const [imgFailed, setImgFailed] = useState(false);
   useEffect(() => {
     // Inject vertical scan keyframes if they don't exist
     if (typeof document !== 'undefined' && !document.getElementById('scan-vertical-keyframes')) {
@@ -31,13 +49,30 @@ function ImageModal({ event, onClose }) {
         </div>
         <div style={styles.modalBody}>
           <div style={styles.imgWrapper}>
-            <img 
-              src={`https://api.mapbox.com/styles/v1/mapbox/dark-v11/static/${event.location[1]},${event.location[0]},11,0,0/500x240?access_token=${import.meta.env.VITE_MAPBOX_ACCESS_TOKEN}`} 
-              alt={event.title} 
-              style={styles.image}
-            />
+            {imgFailed ? (
+              <div style={styles.fallbackContainer}>
+                {React.createElement(getCategoryIcon(event.category), { size: 48, style: { color: getCategoryColor(event.category), opacity: 0.6 } })}
+              </div>
+            ) : (
+              <img 
+                src={`https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/static/${event.location[1]},${event.location[0]},12,0,0/500x240@2x?access_token=${import.meta.env.VITE_MAPBOX_ACCESS_TOKEN}`} 
+                alt={event.title} 
+                style={styles.image}
+                onError={() => setImgFailed(true)}
+              />
+            )}
             <div style={styles.scanLine}></div>
           </div>
+          <a
+            href={getExternalImageryUrl(event)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nasa-btn"
+            style={{ marginTop: '12px', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none', width: 'fit-content' }}
+          >
+            <ExternalLink size={14} />
+            {event.category?.toLowerCase() === 'wildfire' ? 'View live fire detections (FIRMS)' : 'View full satellite imagery (Worldview)'}
+          </a>
           <div style={styles.details}>
             <h4 style={styles.eventTitle}>{event.title}</h4>
             <div style={styles.metadataGrid}>
@@ -150,6 +185,14 @@ const styles = {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
+  },
+  fallbackContainer: {
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'var(--bg-nebula-card)',
   },
   scanLine: {
     position: 'absolute',

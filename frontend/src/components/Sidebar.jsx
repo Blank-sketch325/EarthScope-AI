@@ -1,31 +1,32 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Globe as GlobeIcon, BarChart3, Brain, Radio } from 'lucide-react';
+import { LayoutDashboard, Globe as GlobeIcon, BarChart3, Brain, CloudSun } from 'lucide-react';
 
 function Sidebar() {
   const menuItems = [
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
     { name: 'Interactive Globe', path: '/map', icon: GlobeIcon },
     { name: 'Analytics', path: '/analytics', icon: BarChart3 },
-    { name: 'ML Predictions', path: '/predictions', icon: Brain },
+    { name: '🧠 AI Risk Engine', path: '/predictions', icon: Brain },
   ];
 
   return (
     <aside style={styles.sidebar}>
       <div style={styles.header}>
-        <Radio className="glow-cyan" size={24} style={{ marginRight: '10px' }} />
+        <CloudSun className="glow-aurora" size={24} style={{ marginRight: '10px' }} />
         <div>
-          <h1 style={styles.title}>D_PLATFORM</h1>
-          <p style={styles.subtitle}>DISASTER PLATFORM</p>
+          <h1 style={styles.title}>EARTHSCOPE</h1>
+          <p style={styles.subtitle}>ATMOSPHERIC INTELLIGENCE</p>
         </div>
       </div>
 
       <div style={styles.radarContainer}>
-        <div style={styles.radarRing}>
-          <div style={styles.radarSweep}></div>
-          <div style={styles.radarCenter}></div>
+        <div style={styles.cloudBox}>
+          <div style={styles.cloudLayer1}></div>
+          <div style={styles.cloudLayer2}></div>
+          <div style={styles.cloudLayer3}></div>
         </div>
-        <span className="mono-telemetry" style={styles.radarLabel}>L-BAND RECEIVER ACTIVE</span>
+        <span className="mono-telemetry" style={styles.radarLabel}>ATMOSPHERIC MONITORING ACTIVE</span>
       </div>
 
       <nav style={styles.nav}>
@@ -42,7 +43,7 @@ function Sidebar() {
             >
               {({ isActive }) => (
                 <>
-                  <Icon size={18} style={isActive ? { color: 'var(--color-cyan)', filter: 'drop-shadow(0 0 5px var(--color-cyan))' } : {}} />
+                  <Icon size={18} style={isActive ? { color: 'var(--color-aurora)', filter: 'drop-shadow(0 0 5px var(--color-aurora))' } : {}} />
                   <span style={styles.linkText}>{item.name}</span>
                   {isActive && <span style={styles.activeIndicator}></span>}
                 </>
@@ -53,8 +54,8 @@ function Sidebar() {
       </nav>
 
       <div style={styles.footer}>
-        <p className="mono-telemetry" style={styles.footerText}>ORBIT: ISS LEO</p>
-        <p className="mono-telemetry" style={styles.footerText}>ALT: 418 KM</p>
+        <p className="mono-telemetry" style={styles.footerText}>FEED: NOAA / EONET</p>
+        <p className="mono-telemetry" style={styles.footerText}>COVERAGE: GLOBAL</p>
       </div>
     </aside>
   );
@@ -63,8 +64,8 @@ function Sidebar() {
 const styles = {
   sidebar: {
     width: '260px',
-    backgroundColor: '#090d16',
-    borderRight: '1px solid rgba(59, 130, 246, 0.25)',
+    backgroundColor: '#0a0f1c',
+    borderRight: '1px solid rgba(45, 212, 191, 0.18)',
     display: 'flex',
     flexDirection: 'column',
     position: 'fixed',
@@ -83,15 +84,15 @@ const styles = {
   title: {
     fontSize: '1.2rem',
     color: 'var(--color-text-primary)',
-    fontWeight: '800',
+    fontWeight: '700',
     lineHeight: '1.1',
-    letterSpacing: '0.05em',
+    letterSpacing: '0.03em',
   },
   subtitle: {
     fontSize: '0.6rem',
-    color: 'var(--color-cyan)',
+    color: 'var(--color-aurora)',
     letterSpacing: '0.15em',
-    fontWeight: '700',
+    fontWeight: '500',
   },
   radarContainer: {
     display: 'flex',
@@ -100,33 +101,48 @@ const styles = {
     marginBottom: '32px',
     padding: '0 24px',
   },
-  radarRing: {
-    width: '100px',
-    height: '100px',
-    borderRadius: '50%',
-    border: '1px solid rgba(0, 242, 254, 0.15)',
+  cloudBox: {
+    width: '100%',
+    height: '60px',
+    borderRadius: '8px',
     position: 'relative',
     overflow: 'hidden',
-    backgroundColor: 'rgba(0, 242, 254, 0.02)',
+    backgroundColor: 'rgba(45, 212, 191, 0.02)',
+    border: '1px solid rgba(45, 212, 191, 0.08)',
     marginBottom: '8px',
   },
-  radarSweep: {
+  cloudLayer1: {
     position: 'absolute',
-    width: '100%',
-    height: '100%',
-    background: 'conic-gradient(from 0deg, rgba(0, 242, 254, 0.2) 0deg, transparent 90deg, transparent 360deg)',
+    width: '120px',
+    height: '40px',
     borderRadius: '50%',
-    animation: 'spin 4s linear infinite',
+    background: 'radial-gradient(ellipse, rgba(45, 212, 191, 0.15) 0%, transparent 70%)',
+    top: '5px',
+    left: '-20px',
+    filter: 'blur(10px)',
+    animation: 'drift-cloud-1 12s ease-in-out infinite',
   },
-  radarCenter: {
+  cloudLayer2: {
     position: 'absolute',
-    top: '47px',
-    left: '47px',
-    width: '6px',
-    height: '6px',
-    backgroundColor: 'var(--color-cyan)',
+    width: '100px',
+    height: '35px',
     borderRadius: '50%',
-    boxShadow: '0 0 8px var(--color-cyan)',
+    background: 'radial-gradient(ellipse, rgba(125, 211, 252, 0.12) 0%, transparent 70%)',
+    top: '18px',
+    left: '60px',
+    filter: 'blur(12px)',
+    animation: 'drift-cloud-2 12s ease-in-out infinite',
+  },
+  cloudLayer3: {
+    position: 'absolute',
+    width: '90px',
+    height: '30px',
+    borderRadius: '50%',
+    background: 'radial-gradient(ellipse, rgba(45, 212, 191, 0.10) 0%, transparent 70%)',
+    top: '25px',
+    left: '140px',
+    filter: 'blur(14px)',
+    animation: 'drift-cloud-3 12s ease-in-out infinite',
   },
   radarLabel: {
     fontSize: '0.6rem',
@@ -153,9 +169,9 @@ const styles = {
     fontWeight: '500',
   },
   activeLink: {
-    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+    backgroundColor: 'rgba(45, 212, 191, 0.06)',
     color: 'var(--color-text-primary)',
-    border: '1px solid rgba(59, 130, 246, 0.2)',
+    border: '1px solid rgba(45, 212, 191, 0.15)',
   },
   linkText: {
     marginLeft: '12px',
@@ -166,8 +182,8 @@ const styles = {
     width: '6px',
     height: '6px',
     borderRadius: '50%',
-    backgroundColor: 'var(--color-cyan)',
-    boxShadow: '0 0 8px var(--color-cyan)',
+    backgroundColor: 'var(--color-aurora)',
+    boxShadow: '0 0 8px var(--color-aurora)',
   },
   footer: {
     padding: '0 24px',
@@ -182,14 +198,25 @@ const styles = {
   },
 };
 
-// Add raw CSS styling rules for spin animation inside standard styling sheet
-if (typeof document !== 'undefined' && !document.getElementById('spin-keyframe')) {
+// Inject keyframes for cloud-drift animations
+if (typeof document !== 'undefined' && !document.getElementById('cloud-drift-keyframes')) {
   const styleTag = document.createElement('style');
-  styleTag.id = 'spin-keyframe';
+  styleTag.id = 'cloud-drift-keyframes';
   styleTag.innerHTML = `
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  @keyframes drift-cloud-1 {
+    0%   { transform: translateX(-20px); opacity: 0.6; }
+    50%  { transform: translateX(140px); opacity: 1; }
+    100% { transform: translateX(-20px); opacity: 0.6; }
+  }
+  @keyframes drift-cloud-2 {
+    0%   { transform: translateX(30px); opacity: 0.7; }
+    50%  { transform: translateX(-60px); opacity: 1; }
+    100% { transform: translateX(30px); opacity: 0.7; }
+  }
+  @keyframes drift-cloud-3 {
+    0%   { transform: translateX(0px); opacity: 0.5; }
+    50%  { transform: translateX(-100px); opacity: 0.9; }
+    100% { transform: translateX(0px); opacity: 0.5; }
   }
   `;
   document.head.appendChild(styleTag);

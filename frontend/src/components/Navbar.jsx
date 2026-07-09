@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Cpu } from 'lucide-react';
+import { Wind } from 'lucide-react';
 
 function Navbar() {
   const [utcTime, setUtcTime] = useState(new Date().toUTCString());
@@ -14,11 +14,11 @@ function Navbar() {
   return (
     <header style={styles.header}>
       <div style={styles.telemetryGroup}>
-        <Cpu className="glow-cyan" size={18} style={{ marginRight: '8px' }} />
+        <Wind className="glow-aurora" size={18} style={{ marginRight: '8px' }} />
         <span className="mono-telemetry" style={styles.platformTitle}>
-          D_PLATFORM // DATA_FEED:
+          EARTHSCOPE_AI // DATA_FEED:
         </span>
-        <span className="mono-telemetry glow-cyan" style={styles.statusText}>
+        <span className="mono-telemetry glow-aurora" style={styles.statusText}>
           SECURE // SATELLITE_COMMS_ACTIVE
         </span>
       </div>
@@ -39,9 +39,9 @@ function Navbar() {
 const styles = {
   header: {
     height: '64px',
-    backgroundColor: 'rgba(11, 15, 25, 0.8)',
+    backgroundColor: 'rgba(11, 17, 32, 0.85)',
     backdropFilter: 'blur(8px)',
-    borderBottom: '1px solid rgba(59, 130, 246, 0.25)',
+    borderBottom: '1px solid rgba(45, 212, 191, 0.18)',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
